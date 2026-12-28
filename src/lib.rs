@@ -72,6 +72,8 @@ fn easyclimate_rust(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(rvdv::ddvfidf_batch_noreyon, m)?)?;
     m.add_function(wrap_pyfunction!(rvdv::dvrfidf_batch_noreyon, m)?)?;
 
+    wrf::register(m)?;
+
     Ok(())
 }
 
@@ -86,3 +88,4 @@ mod rvdv;
 mod sphere_laplacian;
 mod vibeta;
 mod wet_bulb;
+mod wrf;
